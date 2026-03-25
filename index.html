@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sales Decision Gate Tool</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .box { border: 1px solid #ccc; padding: 15px; margin: 10px 0; border-radius: 8px; }
+    .result { font-weight: bold; margin-top: 20px; }
+    button { padding: 10px 15px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Sales Discovery → Decision Tool</h2>
+
+<div class="box">
+  <h3>Step 1: Immediate Projects</h3>
+  <label>Projects in next 60 days:</label>
+  <input type="number" id="projects">
+</div>
+
+<div class="box">
+  <h3>Step 2: Commitment</h3>
+  <label>Is there confirmed budget & signer?</label><br>
+  <select id="commitment">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
+</div>
+
+<div class="box">
+  <h3>Step 3: Payment Predictability</h3>
+  <label>Payment mode:</label><br>
+  <select id="payment">
+    <option value="none">Not defined</option>
+    <option value="per_project">Per Project</option>
+    <option value="retainer">Monthly/Quarterly</option>
+    <option value="upfront">Upfront Block</option>
+  </select>
+</div>
+
+<button onclick="evaluate()">Evaluate Path</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function evaluate() {
+  let projects = document.getElementById("projects").value;
+  let commitment = document.getElementById("commitment").value;
+  let payment = document.getElementById("payment").value;
+
+  let result = "";
+
+  if (commitment === "no") {
+    result = "➡️ Stay at STANDARD PRICING (10–17L). No discounts.";
+  } 
+  else if (projects >= 10 && (payment === "retainer" || payment === "upfront")) {
+    result = "✅ BEST PRICING unlocked (Flat pricing possible). Secure deal now.";
+  } 
+  else if (projects >= 5) {
+    result = "⚖️ MID TIER: Offer limited discount on signed batch only.";
+  } 
+  else {
+    result = "➡️ STANDARD ROUTE: Per project pricing. No discount.";
+  }
+
+  document.getElementById("result").innerText = result;
+}
+</script>
+
+</body>
+</html>
